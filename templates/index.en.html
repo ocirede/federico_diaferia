@@ -6,8 +6,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<meta name="description" content="" />
 		<meta name="keywords" content="" />
-		<link rel="stylesheet" href="static/assets/css/main.css" />
-		<link rel="icon" type="image/png"  sizes="64x64" href="/static/images/f.png">
+		<link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}" />
+		<link rel="icon" type="image/png" sizes="64x64" href="{{ url_for('static', filename='images/f.png') }}">
 	</head>
 
 	<body class="is-preload">
@@ -29,7 +29,7 @@
 							</a>
 						</div>
 						<div class="content">
-							<span class="image fill" data-position="center"><img src="static/images/profile.jpg" alt="profile picture" /></span>
+							<span class="image fill" data-position="center"><img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="profile picture" /></span>
 						</div>
 					</section>
 
@@ -200,8 +200,8 @@
 									  <strong>github.com/ocirede/Simona_DCI_final_project</strong>
 									</a>
 								  </span>
-								<a href="static/images/simona.png" class="portrait"><img src="static/images/simona.png" alt="Simona" /></a>
-								<a href="static/images/simona_chat.png" class="portrait"><img src="static/images/simona_chat.png" alt="" /></a>
+								<a href="{{ url_for('static', filename='images/simona.png') }}" class="portrait"><img src="{{ url_for('static', filename='images/simona.png') }}" alt="Simona" /></a>
+								<a href="{{ url_for('static', filename='images/simona_chat.png') }}" class="portrait"><img src="{{ url_for('static', filename='images/simona_chat.png') }}" alt="" /></a>
 							</div>
 								<p class="project"><strong>Crypto Bot</strong><br>
 									This is an automated JavaScript Crypto Trading Bot designed to analyze market trends, execute trades, and optimize profit strategies. The bot integrates various indicators such as MACD, EMA, Bollinger Bands, VWAP, ATR, and ADX to enhance decision-making.
@@ -210,8 +210,8 @@
 									<span class="link-item">
 										Source Code: <a href="https://github.com/ocirede/JavaScript_Crypto_Bot" target="_blank"><strong>https://github.com/ocirede/JavaScript_Crypto_Bot</strong></a>
 									</span>
-								<a href="static/images/chart.png" class="portrait"><img src="static/images/chart.png" alt="bot" /></a>
-								<a href="static/images/panel.png" class="portrait"><img src="static/images/panel.png" alt="bot" /></a>
+								<a href="{{ url_for('static', filename='images/chart.png') }}" class="portrait"><img src="{{ url_for('static', filename='images/chart.png') }}" alt="bot" /></a>
+								<a href="{{ url_for('static', filename='images/panel.png') }}" class="portrait"><img src="{{ url_for('static', filename='images/panel.png') }}" alt="bot" /></a>
 								 </div>
 								<p class="project"><strong>Automated Apartment Finder</strong><br>An automated web
 									scraper that navigates apartment listing websites using Selenium
@@ -224,8 +224,8 @@
 									<span class="link-item">
 										Source Code: <a href="https://github.com/ocirede/Udemy_course_Python_small_projects/tree/main/scraping_apartment" target="_blank"><strong>https://github.com/ocirede/Udemy_course_Python_small_projects/tree/main/scraping_apartment</strong></a>
 									</span>
-								<a href="static/images/scraper1.png" class="portrait"><img src="static/images/scraper1.png" alt="selenium" /></a>
-								<a href="static/images/scraper2.png" class="portrait"><img src="static/images/scraper2.png" alt="selenium" /></a>
+								<a href="{{ url_for('static', filename='images/scraper1.png') }}" class="portrait"><img src="{{ url_for('static', filename='images/scraper1.png') }}" alt="selenium" /></a>
+								<a href="{{ url_for('static', filename='images/scraper2.png') }}" class="portrait"><img src="{{ url_for('static', filename='images/scraper2.png') }}" alt="selenium" /></a>
 								 </div>
 							</div>
 						</div>
@@ -293,12 +293,12 @@
 			</div>
 
 		<!-- Scripts -->
-			<script src="static/assets/js/jquery.min.js"></script>
-			<script src="static/assets/js/jquery.scrolly.min.js"></script>
-			<script src="static/assets/js/browser.min.js"></script>
-			<script src="static/assets/js/breakpoints.min.js"></script>
-			<script src="static/assets/js/util.js"></script>
-			<script src="static/assets/js/main.js"></script>
+			<script src="{{ url_for('static', filename='assets/js/jquery.min.js') }}"></script>
+			<script src="{{ url_for('static', filename='assets/js/jquery.scrolly.min.js') }}"></script>
+			<script src="{{ url_for('static', filename='assets/js/browser.min.js') }}"></script>
+			<script src="{{ url_for('static', filename='assets/js/breakpoints.min.js') }}"></script>
+			<script src="{{ url_for('static', filename='assets/js/util.js') }}"></script>
+			<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
 			<script>
   				window.portfolioData = {
     			isMobile: {{ 'true' if is_mobile else 'false' }}
