@@ -56,14 +56,14 @@ def home():
 @app.route('/<any(en, de):lang>')
 @app.route('/<any(en, de):lang>/<token>')
 def portfolio(lang, token=None):
+    has_access = False
+
     if token is not None:
         if not consume_token(token):
             abort(404)
+        has_access = True
 
-        session["cv_unlocked"] = True
-        return redirect(url_for('portfolio', lang=lang))
-
-    has_access = bool(session.get("cv_unlocked"))
+    session.pop("cv_unlocked", None)
 
     user_agent = request.headers.get("User-Agent", "").lower()
     is_mobile = "mobi" in user_agent or "android" in user_agent
@@ -86,7 +86,6 @@ def portfolio(lang, token=None):
         response.headers["Cache-Control"] = "private, no-store"
 
     return response
-
 
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
