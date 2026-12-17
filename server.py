@@ -9,11 +9,27 @@ app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"]
 ADMIN_KEY = os.environ["ADMIN_KEY"]
 
+PREVIEW_BOTS = (
+    "whatsapp",
+    "facebookexternalhit",
+    "twitterbot",
+    "telegrambot",
+    "linkedinbot",
+    "slackbot",
+    "discordbot",
+)
+
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=os.getenv("FLASK_DEBUG") != "1",
 )
+
+def is_preview_bot():
+    ua = request.headers.get("User-Agent", "").lower()
+    return any(bot in ua for bot in PREVIEW_BOTS)
+
+
 
 ACTIVE_TOKENS = set()
 USED_TOKENS = set()
@@ -56,9 +72,10 @@ def home():
 @app.route('/<any(en, de):lang>')
 @app.route('/<any(en, de):lang>/<token>')
 def portfolio(lang, token=None):
-    has_access = False
-
     if token is not None:
+        if request.method == "HEAD" or is_preview_bot():
+            return render_template(f'index.{lang}.html', is_mobile=False, contact=None)
+
         if not consume_token(token):
             abort(404)
         has_access = True
