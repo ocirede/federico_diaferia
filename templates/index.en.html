@@ -301,14 +301,10 @@
 			<script src="static/assets/js/util.js"></script>
 			<script src="static/assets/js/main.js"></script>
 			<script>
-			  window.portfolioData = {
-				isMobile: {{ 'true' if is_mobile else 'false' }},
-				emailParts: {{ email_parts | tojson }},
-				phoneParts: {{ phone_parts | tojson }},
-				addressParts: {{address_parts | tojson}}
-			  };
+  				window.portfolioData = {
+    			isMobile: {{ 'true' if is_mobile else 'false' }}
+  				};
 			</script>
-			<script src="static/assets/js/obfuscation_contact.js"></script>
 
 	</body>
 
