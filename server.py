@@ -7,6 +7,7 @@ load_dotenv()
 
 app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"]
+ADMIN_KEY = os.environ["ADMIN_KEY"]
 
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
@@ -14,20 +15,37 @@ app.config.update(
     SESSION_COOKIE_SECURE=os.getenv("FLASK_DEBUG") != "1",
 )
 
-CV_TOKENS = {t.strip() for t in os.getenv("CV_TOKENS", "").split(",") if t.strip()}
+ACTIVE_TOKENS = set()
 USED_TOKENS = set()
 
 
 def consume_token(candidate: str | None) -> bool:
     if not candidate:
         return False
-    for valid in CV_TOKENS:
+    for valid in list(ACTIVE_TOKENS):
         if secrets.compare_digest(candidate, valid):
-            if valid in USED_TOKENS:
-                return False
+            ACTIVE_TOKENS.remove(valid)
             USED_TOKENS.add(valid)
             return True
     return False
+
+
+@app.route('/admin/new-token')
+def new_token():
+    key = request.args.get("key")
+    if not ADMIN_KEY or not key or not secrets.compare_digest(key, ADMIN_KEY):
+        abort(404)
+
+    token = secrets.token_urlsafe(16)
+    ACTIVE_TOKENS.add(token)
+    link_en = url_for("portfolio", lang="en", token=token, _external=True)
+    link_de = url_for("portfolio", lang="de", token=token, _external=True)
+    return (
+        f"<p>Token monouso generato: <code>{token}</code></p>"
+        f"<p>EN: <a href='{link_en}'>{link_en}</a></p>"
+        f"<p>DE: <a href='{link_de}'>{link_de}</a></p>",
+        200,
+    )
 
 
 @app.route('/')
