@@ -30,8 +30,7 @@
                                 </a>
 							</div>
 						<div class="content">
-							<span class="image fill" data-position="center"><img src="static/images/profile.jpg"
-																				 alt="profile picture" /></span>
+							<span class="image fill" data-position="center"><img src="static/images/profile.jpg" alt="profile picture" /></span>
 						</div>
 					</section>
 
@@ -236,42 +235,50 @@
 							<header>
 								<h2>Get in touch</h2>
 							</header>
-							<footer>
-							  <ul class="items">
-								<li>
-								  <h3>Email</h3>
-								  <a id="email-link" href="#">Loading…</a>
-								</li>
+								<footer>
+									<ul class="items">
+										{% if contact %}
+											<li>
+												<h3>Email</h3>
+													<a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+											</li>
+											<li>
+												<h3>Phone</h3>
+													<a href="tel:{{ contact.phone | replace(' ', '') }}">{{ contact.phone }}</a>
+											</li>
+											<li>
+												<h3>Location</h3>
+													<span>{{ contact.address }}</span>
+											</li>
+										{% else %}
+											<li>
+												<h3>Location</h3>
+													<span>Berlin, Germany</span>
+											</li>
+										<li>
+											<h3>Contact</h3>
+												<span>Details on request, message me on LinkedIn</span>
+										</li>
+										{% endif %}
 
-								<li>
-								  <h3>Phone</h3>
-								  <span id="phone-text">Loading…</span>
+										<li>
+											<h3>Elsewhere</h3>
+												<ul class="icons">
+  										<li>
+											<a href="https://www.linkedin.com/in/federico-d-902876225/" target="_blank" rel="noopener noreferrer" class="icon brands fa-linkedin-in">	#
+												<span class="label">LinkedIn</span>
+											</a>
+ 										 </li>
+													<li>
+											<a href="https://github.com/ocirede" target="_blank" rel="noopener noreferrer" class="icon brands fa-github">
+	  										<span class="label">GitHub</span>
+											</a>
+  										</li>
+								</ul>
 								</li>
-
-								<li>
-								  <h3>Location</h3>
-								  <span id="address-text">Loading</span>
-								</li>
-
-								<li>
-								  <h3>Elsewhere</h3>
-								  <ul class="icons">
-									<li>
-									  <a href="https://www.linkedin.com/in/federico-d-902876225/" target="_blank" class="icon brands fa-linkedin-in">
-										<span class="label">LinkedIn</span>
-									  </a>
-									</li>
-									<li>
-									  <a href="https://github.com/ocirede" target="_blank" class="icon brands fa-github">
-										<span class="label">GitHub</span>
-									  </a>
-									</li>
-								  </ul>
-								</li>
-							  </ul>
-							</footer>
-						</section>
-					</section>
+									</ul>
+								</footer>
+				</section>
 				<!-- Section -->
 					<section>
 						<header>
