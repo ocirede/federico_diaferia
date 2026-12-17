@@ -26,6 +26,7 @@ def portfolio(lang, token=None):
     is_mobile = "mobi" in user_agent or "android" in user_agent
 
     contact = None
+    print(token)
     if token:
         contact = {
             "email": os.getenv("EMAIL", ""),
