@@ -72,6 +72,8 @@ def home():
 @app.route('/<any(en, de):lang>')
 @app.route('/<any(en, de):lang>/<token>')
 def portfolio(lang, token=None):
+    has_access = False
+
     if token is not None:
         if request.method == "HEAD" or is_preview_bot():
             return render_template(f'index.{lang}.html', is_mobile=False, contact=None)
@@ -103,7 +105,6 @@ def portfolio(lang, token=None):
         response.headers["Cache-Control"] = "private, no-store"
 
     return response
-
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port, debug=os.getenv("FLASK_DEBUG") == "1")
