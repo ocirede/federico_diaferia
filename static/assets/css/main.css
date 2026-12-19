@@ -3967,3 +3967,21 @@ input, select, textarea {
     bottom: auto !important;
     z-index: 1000 !important;
 }
+
+@media screen and (max-width: 736px) {
+
+	#wrapper section.touch {
+		display: block;          /* drop the 2-column grid */
+		padding: 0 1.5rem;       /* side breathing room */
+	}
+
+	#wrapper section.touch > header,
+	#wrapper section.touch > footer {
+		text-align: left;
+		justify-self: stretch;
+	}
+
+	#wrapper section.touch > .content {
+		max-width: 100%;
+	}
+}
