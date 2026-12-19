@@ -3988,4 +3988,8 @@ input, select, textarea {
 	.lang-toggle{
 	left: auto
 	}
+
+	.arrow1.scrolly{
+	padding: 0 1.5rem;
+	}
 }
