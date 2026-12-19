@@ -3986,8 +3986,8 @@ input, select, textarea {
 	}
 
 	.lang-toggle {
-		left: auto;
-		right: 1rem;
+		left: auto !important;
+		right: 1rem !important;
 	}
 
 	.arrow1.scrolly{
