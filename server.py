@@ -49,8 +49,6 @@ def consume_token(candidate: str | None) -> bool:
 @app.route('/admin/new-token')
 def new_token():
     key = request.headers.get("X-Admin-Key")
-    print("ADMIN_KEY set:", bool(ADMIN_KEY), "len:", len(ADMIN_KEY or ""), "recv len:", len(key or ""), flush=True)
-    print("headers:", list(request.headers.keys()), flush=True)
     if not ADMIN_KEY or not key or not secrets.compare_digest(key.encode(), ADMIN_KEY.encode()):
         abort(404)
 
